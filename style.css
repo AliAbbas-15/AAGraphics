@@ -1,0 +1,233 @@
+html {
+    scroll-behavior: smooth;
+}
+
+@page {
+    size: A3 portrait;
+    margin: 12mm;
+}
+
+body {
+    background-color: #66ffd9;
+    margin: 0;
+    font-family: Arial, Balmoral Script, cursive;
+    color: black;
+}
+
+img {
+    box-sizing: border-box;
+    border: 5px solid black;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid white;
+}
+
+nav {
+    background-image: url("https://i.postimg.cc/B6f9m8p7/b7569e9d-3a90-4a7f-bfed-3803da2b3c23.png.jpg");
+    background-size: 1400px 400px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    min-height: 400px;
+    padding: 1px 20px;
+}
+
+nav a {
+    color: red;
+    font-weight: bold;
+}
+
+nav {
+    position: relative;
+}
+
+nav ul {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    margin: 0;
+    text-align: right;
+}
+
+main, section {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 32px;
+}
+
+/* Keep About and Contact below the main content on the same page. */
+section {
+    display: block;
+}
+
+#home,
+#about,
+#contact {
+    scroll-margin-top: 0;
+}
+
+#home .home-content,
+#home .benefits-content {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 28px 32px;
+    font-family: "Balmoral Script", cursive;
+    line-height: 1.8;
+    text-align: justify;
+    background: rgba(255, 255, 255, 0.55);
+    border-left: 6px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+#home .home-content h1,
+#home .home-content p {
+    margin: 0;
+    padding: 0;
+}
+
+#about:target {
+    display: block;
+}
+
+#about {
+    display: block;
+    clear: both;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 28px 32px;
+    font-family: "Balmoral Script", cursive;
+    line-height: 1.8;
+    text-align: justify;
+    background: rgba(255, 255, 255, 0.55);
+    border-left: 6px solid #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+main img,
+section img {
+    float: left;
+    width: calc((100% - 20px) / 3);
+    height: 600px;
+    object-fit: cover;
+    margin: 0 10px 10px 0;
+}
+
+main img:nth-of-type(3n),
+section img:nth-of-type(3n) {
+    margin-right: 0;
+}
+
+@media (max-width: 700px) {
+    main img,
+    section img {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+ .whatsapp-logo {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+/* Contact Section */
+#contact {
+    text-align: center;
+    padding: 30px;
+}
+
+/* Phone / WhatsApp Icon */
+#contact a[href^="phone:"],
+#contact a[href^="tel:"],
+#contact a[href*="whatsapp"],
+#contact .phone-logo,
+#contact .whatsapp-logo {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #25D366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23111' d='M6.6 3.5 9 3l2.2 5-2 1.7a14 14 0 0 0 5.1 5.1l1.7-2 5 2.2-.5 2.4a3 3 0 0 1-3.3 2.4A17.5 17.5 0 0 1 4.2 6.8a3 3 0 0 1 2.4-3.3Z'/%3E%3C/svg%3E") center / 38px 38px no-repeat;
+    background-color: #25D366;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Instagram Icon */
+#contact a[href*="instagram"],
+#contact .instagram-logo {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #E4405F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='5' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='17.5' cy='6.5' r='1.3' fill='white'/%3E%3C/svg%3E") center / 38px 38px no-repeat;
+    background-color: #E4405F;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* YouTube Icon */
+#contact a[href*="youtube"],
+#contact a[href*="youtu.be"],
+#contact .youtube-logo {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #FF0000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z'/%3E%3C/svg%3E") center / 38px 38px no-repeat;
+    background-color: #FF0000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover Effect */
+#contact a:hover {
+    transform: scale(1.12);
+    transition: 0.3s ease;
+}
+
+/* Make text-based contact links into visible circular logo buttons */
+#contact a[href^="phone:"],
+#contact a[href^="tel:"],
+#contact a[href*="whatsapp"],
+#contact .phone-logo,
+#contact .whatsapp-logo,
+#contact a[href*="instagram"],
+#contact .instagram-logo,
+#contact a[href*="youtube"],
+#contact a[href*="youtu.be"],
+#contact .youtube-logo {
+    overflow: hidden;
+    font-size: 0;
+    line-height: 0;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+/* Keep logos inside Contact at icon size */
+#contact img {
+    float: none;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    object-fit: contain;
+}
