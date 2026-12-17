@@ -13,7 +13,7 @@ html {
 body {
     background-color: #66ffd9;
     margin: 0;
-    font-family: "Baloo 2", cursive;
+    font-family: "Great Vibes", cursive;
     color: black;
 }
 
@@ -22,13 +22,13 @@ button,
 input,
 textarea,
 select {
-    font-family: "Baloo 2", cursive;
+    font-family: "Great Vibes", cursive;
 }
 *,
 *::before,
 *::after {
     box-sizing: inherit;
-    font-family: "Baloo 2", cursive;
+    font-family: "Great Vibes", cursive;
 }
 
 img {
