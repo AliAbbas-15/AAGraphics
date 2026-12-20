@@ -191,7 +191,7 @@ section {
     z-index: 1000;
     width: 56px;
     height: 56px;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
@@ -238,7 +238,7 @@ section {
 
 /* WhatsApp Logo */
 #contact .whatsapp-logo {
-    display: none;
+    display: inline-flex;
 }
 
 
