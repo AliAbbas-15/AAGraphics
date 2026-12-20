@@ -69,10 +69,16 @@ nav ul {
     text-align: right;
 }
 
-main, section {
+main,
+section {
     box-sizing: border-box;
     min-height: 100vh;
     padding: 32px;
+}
+
+main,
+section {
+    margin-bottom: 80px;
 }
 
 /* Keep About and Contact below the main content on the same page. */
