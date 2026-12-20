@@ -6,43 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Welcome Message
     console.log("Welcome to AA Graphics!");
 
-    // Make the layout adapt to the device's viewport.
-    let viewportMeta = document.querySelector('meta[name="viewport"]');
-    if (!viewportMeta) {
-        viewportMeta = document.createElement("meta");
-        viewportMeta.name = "viewport";
-        document.head.appendChild(viewportMeta);
-    }
-    viewportMeta.content = "width=device-width, initial-scale=1";
-
-    const responsiveStyles = document.createElement("style");
-    responsiveStyles.textContent = `
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { max-width: 100%; }
-        body { overflow-x: hidden; }
-        img, video, iframe { max-width: 100%; }
-        @media (max-width: 768px) {
-            nav { display: flex; flex-wrap: wrap; justify-content: center; }
-            nav a { padding: 8px; }
-            section, header, footer { max-width: 100%; }
-        }
-        @media (max-width: 480px) {
-            .image-overlay button { font-size: 24px !important; }
-            .image-overlay button[aria-label="Next image"],
-            .image-overlay button[aria-label="Previous image"] {
-                padding: 8px 12px !important;
-            }
-            .image-overlay button[aria-label="Close image"] {
-                top: 10px !important;
-                right: 10px !important;
-                width: 42px !important;
-                height: 42px !important;
-                line-height: 32px !important;
-            }
-        }
-    `;
-    document.head.appendChild(responsiveStyles);
-
 
     // Smooth Navigation
     const navLinks = document.querySelectorAll("nav a");

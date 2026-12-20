@@ -57,18 +57,16 @@ nav {
     min-height: 400px;
     padding: 1px 20px;
     position: relative;
-    color: white;
 }
 
 nav a {
     color: red;
     font-weight: bold;
-    font-size: 24px;
+    font-size: 18px;
     margin: 0;
     padding: 0;
     letter-spacing: 0;
     word-spacing: 0;
-    -webkit-text-stroke: var(--nav-outline-size) var(--nav-outline-color);
 }
 
 nav ul {
@@ -85,7 +83,6 @@ nav ul {
 nav ul li {
     margin: 0;
     padding: 0;
-    line-height: 0.1;
 }
 
 
@@ -168,77 +165,78 @@ section {
 /* Mobile Responsive */
 @media (max-width: 700px) {
 
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
     body {
         font-size: 18px;
     }
 
     h1 {
-        font-size: 30px;
+        font-size: 32px;
     }
 
     h2 {
-        font-size: 26px;
+        font-size: 28px;
     }
 
     h3 {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     nav {
-        min-height: 220px;
-        padding: 10px;
+        min-height: 240px;
+        padding: 1px 12px;
         background-size: cover;
-        background-position: center;
-    }
-
-    nav a {
-        font-size: 18px;
     }
 
     nav ul {
+        position: fixed;
         top: 10px;
         right: 10px;
+        max-width: calc(100vw - 20px);
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 8px;
+        padding: 6px 8px;
+    }
+
+    nav a {
+        display: inline-block;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    nav ul li {
+        display: block;
     }
 
     main,
     section {
         min-height: auto;
-        width: 100%;
-        padding: 12px;
-        margin-bottom: 32px;
+        padding: 16px;
+        margin-bottom: 40px;
     }
 
     #home .home-content,
     #home .benefits-content,
     #about {
         width: 100%;
-        max-width: 100%;
-        margin: 12px 0;
-        padding: 16px;
+        margin: 16px auto;
+        padding: 18px;
         line-height: 1.55;
         text-align: left;
-        border-left-width: 4px;
-    }
-
-    #my-projects {
-        width: 100%;
-        overflow: hidden;
     }
 
     #my-projects img {
         float: none;
+        display: block;
         width: 100%;
         height: auto;
-        max-height: 520px;
-        margin: 0 0 12px;
-        object-fit: contain;
+        max-height: 70vh;
+        margin: 0 0 16px;
+    }
+
+    #my-projects img.fullscreen {
+        inset: 10px;
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
     }
 
     #contact {
@@ -257,51 +255,35 @@ section {
     .whatsapp-logo {
         right: 12px;
         bottom: 12px;
-        width: 50px;
-        height: 50px;
-    }
-
-    #my-projects img.fullscreen {
-        inset: 10px;
-        width: calc(100vw - 20px);
-        height: calc(100vh - 20px);
-        max-height: none;
+        width: 52px;
+        height: 52px;
     }
 }
 
 @media (max-width: 420px) {
-    body {
-        font-size: 16px;
-    }
-
-    nav {
-        min-height: 180px;
-    }
-
-    nav a {
-        font-size: 16px;
-    }
 
     h1 {
-        font-size: 26px;
+        font-size: 28px;
     }
 
     h2 {
-        font-size: 23px;
+        font-size: 24px;
     }
 
     h3 {
-        font-size: 20px;
+        font-size: 21px;
     }
 
-    #home .home-content,
-    #home .benefits-content,
-    #about {
-        padding: 12px;
+    nav {
+        min-height: 200px;
     }
 
-    #my-projects img {
-        max-height: 420px;
+    nav ul {
+        padding: 4px 6px;
+    }
+
+    nav a {
+        font-size: 13px;
     }
 }
 
