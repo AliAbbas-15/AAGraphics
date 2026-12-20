@@ -167,39 +167,140 @@ section {
 /* Mobile Responsive */
 @media (max-width: 700px) {
 
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        font-size: 18px;
+    }
+
     h1 {
-        font-size: 32px;
+        font-size: 30px;
     }
 
     h2 {
-        font-size: 28px;
+        font-size: 26px;
     }
 
     h3 {
-        font-size: 24px;
-    }
-
-    #my-projects img {
-        width: 100%;
-        margin-right: 0;
+        font-size: 22px;
     }
 
     nav {
+        min-height: 220px;
+        padding: 10px;
         background-size: cover;
+        background-position: center;
+    }
+
+    nav a {
+        font-size: 18px;
     }
 
     nav ul {
+        top: 10px;
         right: 10px;
     }
 
+    main,
     section {
-        padding: 16px;
+        min-height: auto;
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 32px;
     }
 
     #home .home-content,
     #home .benefits-content,
     #about {
-        padding: 20px;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0;
+        padding: 16px;
+        line-height: 1.55;
+        text-align: left;
+        border-left-width: 4px;
+    }
+
+    #my-projects {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    #my-projects img {
+        float: none;
+        width: 100%;
+        height: auto;
+        max-height: 520px;
+        margin: 0 0 12px;
+        object-fit: contain;
+    }
+
+    #contact {
+        padding: 16px 8px;
+    }
+
+    #contact .phone-logo,
+    #contact .whatsapp-logo,
+    #contact .instagram-logo,
+    #contact .youtube-logo {
+        width: 64px;
+        height: 64px;
+        margin: 6px;
+    }
+
+    .whatsapp-logo {
+        right: 12px;
+        bottom: 12px;
+        width: 50px;
+        height: 50px;
+    }
+
+    #my-projects img.fullscreen {
+        inset: 10px;
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+        max-height: none;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        font-size: 16px;
+    }
+
+    nav {
+        min-height: 180px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    #home .home-content,
+    #home .benefits-content,
+    #about {
+        padding: 12px;
+    }
+
+    #my-projects img {
+        max-height: 420px;
     }
 }
 
