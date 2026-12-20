@@ -237,8 +237,7 @@ section {
 
 /* WhatsApp Logo */
 #contact .whatsapp-logo {
-    position: static;
-    background: #25D366;
+    display: none;
 }
 
 
