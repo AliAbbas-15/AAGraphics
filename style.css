@@ -1,7 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
 /* Global Settings */
 html {
     scroll-behavior: smooth;
-    font-family: "Brush Script MT", cursive;
+    font-family: "Dancing Script", cursive;
 }
 
 @page {
@@ -13,14 +15,14 @@ html {
 *::before,
 *::after {
     box-sizing: border-box;
-    font-family: "Brush Script MT", cursive;
+    font-family: "Dancing Script", cursive;
 }
 
 body {
     background-color: #66ffd9;
     margin: 0;
     color: black;
-    font-family: "Brush Script MT", cursive;
+    font-family: "Dancing Script", cursive;
     font-size: 25px;
 }
 
@@ -29,7 +31,7 @@ button,
 input,
 textarea,
 select {
-    font-family: "Brush Script MT", cursive;
+    font-family: "Dancing Script", cursive;
 }
 
 
@@ -408,5 +410,5 @@ section {
 body,
 body,
 body * {
-    font-family: "Brush Script MT", cursive !important;
+    font-family: "Dancing Script", cursive !important;
 }
