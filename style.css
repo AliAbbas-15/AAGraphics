@@ -57,12 +57,17 @@ nav {
     min-height: 400px;
     padding: 1px 20px;
     position: relative;
+    color: white;
 }
 
 nav a {
     color: red;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 24px;
+    margin: 0;
+    padding: 0;
+    letter-spacing: 0;
+    word-spacing: 0;
 }
 
 nav ul {
@@ -71,7 +76,14 @@ nav ul {
     right: 20px;
     z-index: 1000;
     margin: 0;
+    padding: 0;
+    list-style: none;
     text-align: right;
+}
+
+nav ul li {
+    margin: 0;
+    padding: 0;
 }
 
 
