@@ -1,11 +1,7 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
-
-
 /* Global Settings */
 html {
     scroll-behavior: smooth;
-    font-family: "Great Vibes", cursive;
+    font-family: "Brush Script MT", cursive;
 }
 
 @page {
@@ -17,14 +13,14 @@ html {
 *::before,
 *::after {
     box-sizing: border-box;
-    font-family: "Great Vibes", cursive;
+    font-family: "Brush Script MT", cursive;
 }
 
 body {
     background-color: #66ffd9;
     margin: 0;
     color: black;
-    font-family: "Great Vibes", cursive;
+    font-family: "Brush Script MT", cursive;
     font-size: 25px;
 }
 
@@ -33,7 +29,7 @@ button,
 input,
 textarea,
 select {
-    font-family: "Great Vibes", cursive;
+    font-family: "Brush Script MT", cursive;
 }
 
 
@@ -314,5 +310,5 @@ section {
 body,
 body,
 body * {
-    font-family: "Great Vibes", cursive !important;
+    font-family: "Brush Script MT", cursive !important;
 }
