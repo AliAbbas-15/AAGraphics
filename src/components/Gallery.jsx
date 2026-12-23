@@ -8,7 +8,10 @@ const local = (name) => import.meta.env.BASE_URL + "img/" + name + ".webp";
 function Picture({ i, size, ...props }) {
   return (
     <img {...props} src={local(size + "-" + (i + 1))} alt={"My Project " + (i + 1)} decoding="async"
-         onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = images[i]; }} />
+         onError={(e) => {
+           e.currentTarget.onerror = null;
+           if (e.currentTarget.src !== images[i]) e.currentTarget.src = images[i];
+         }} />
   );
 }
 
