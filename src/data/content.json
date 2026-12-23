@@ -41,5 +41,8 @@
     "https://i.postimg.cc/zfH8Vsbb/eaf983b9-a205-4709-b7f6-bd990a22396c.webp",
     "https://i.postimg.cc/0NKPbTMT/f3869e78-1f4e-4c64-8865-37962c47f63f.webp"
   ],
-  "banner": "https://i.postimg.cc/B6f9m8p7/b7569e9d-3a90-4a7f-bfed-3803da2b3c23.png.webp"
+  "banner": "https://i.postimg.cc/B6f9m8p7/b7569e9d-3a90-4a7f-bfed-3803da2b3c23.png.webp",
+  "preloadImages": [
+    "https://i.postimg.cc/B6f9m8p7/b7569e9d-3a90-4a7f-bfed-3803da2b3c23.png.webp"
+  ]
 }
