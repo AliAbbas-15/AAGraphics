@@ -186,6 +186,12 @@ strong {
         line-height: 1.2;
     }
 
+    .hero h1 {
+        white-space: nowrap;
+        font-size: clamp(1.05rem, 5.5vw, 1.8rem);
+        padding: 24px 8px;
+    }
+
     section[id] {
         scroll-margin-top: 32px;
     }
