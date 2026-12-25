@@ -86,7 +86,7 @@
       }
 
       commentForm.addEventListener('submit', async (event) => {
-        event.preventEvent();
+        event.preventDefault();
 
         const name = document.getElementById('comment-name').value.trim();
         const comment = document.getElementById('comment-message').value.trim();
