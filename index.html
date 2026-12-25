@@ -22,7 +22,6 @@
 
     <section class="comments" aria-labelledby="comments-heading">
       <h2 id="comments-heading">Comments</h2>
-      <button id="admin-login" type="button">Admin Login</button>
       <form class="comment-form">
         <label for="comment-name">Name</label>
         <input id="comment-name" name="name" type="text" required />
@@ -50,7 +49,9 @@
           const data = await response.json();
           if (!data) return [];
 
-          return Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          return Object.entries(data)
+            .map(([id, comment]) => ({ id, ...comment }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         } catch (error) {
           console.error(error);
           return null;
@@ -75,16 +76,38 @@
           return;
         }
 
-        comments.forEach(({ name, comment }) => {
+        comments.forEach(({ id, name, comment }) => {
           const article = document.createElement('article');
           const author = document.createElement('strong');
           const message = document.createElement('p');
+          const deleteButton = document.createElement('button');
 
           author.textContent = name;
           message.textContent = comment;
-          article.append(author, message);
+          deleteButton.type = 'button';
+          deleteButton.textContent = 'Delete';
+          deleteButton.setAttribute('aria-label', `Delete comment by ${name}`);
+          deleteButton.addEventListener('click', () => deleteComment(id));
+
+          article.append(author, message, deleteButton);
           commentList.appendChild(article);
         });
+      }
+
+      async function deleteComment(id) {
+        if (!window.confirm('Delete this comment?')) return;
+
+        try {
+          const response = await fetch(`${databaseUrl}/comments/${encodeURIComponent(id)}.json`, {
+            method: 'DELETE'
+          });
+
+          if (!response.ok) throw new Error('Could not delete comment');
+          await renderComments();
+        } catch (error) {
+          console.error(error);
+          alert('Comment could not be deleted. Please check Firebase database rules.');
+        }
       }
 
       commentForm.addEventListener('submit', async (event) => {
