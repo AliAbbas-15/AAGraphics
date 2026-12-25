@@ -32,57 +32,89 @@
         <button type="submit">Post Comment</button>
       </form>
       <div id="comment-list" aria-live="polite"></div>
+      <p id="comment-status" role="status"></p>
     </section>
 
     <script>
       const commentForm = document.querySelector('.comment-form');
       const commentList = document.getElementById('comment-list');
-      const storageKey = 'aa-graphics-comments';
+      const commentStatus = document.getElementById('comment-status');
+      const commentsApi = '/api/comments';
 
-      function getComments() {
-        try {
-          return JSON.parse(localStorage.getItem(storageKey)) || [];
-        } catch {
-          return [];
-        }
-      }
-
-      function renderComments() {
-        const comments = getComments();
-        commentList.replaceChildren();
-
-        if (comments.length === 0) {
-          const empty = document.createElement('p');
-          empty.textContent = 'No comments yet.';
-          commentList.appendChild(empty);
-          return;
-        }
-
-        comments.forEach(({ name, comment }) => {
-          const article = document.createElement('article');
-          const author = document.createElement('strong');
-          const message = document.createElement('p');
-
-          author.textContent = name;
-          message.textContent = comment;
-          article.append(author, message);
-          commentList.appendChild(article);
+      async function getComments() {
+        const response = await fetch(commentsApi, {
+          headers: { 'Accept': 'application/json' },
         });
+
+        if (!response.ok) {
+          throw new Error(`Could not load comments (${response.status})`);
+        }
+
+        const data = await response.json();
+        return Array.isArray(data) ? data : data.comments || [];
       }
 
-      commentForm.addEventListener('submit', (event) => {
-        event.preventDefault();
+      async function renderComments() {
+        commentStatus.textContent = 'Loading comments...';
+
+        try {
+          const comments = await getComments();
+          commentList.replaceChildren();
+
+          if (comments.length === 0) {
+            const empty = document.createElement('p');
+            empty.textContent = 'No comments yet.';
+            commentList.appendChild(empty);
+          } else {
+            comments.forEach(({ name, comment }) => {
+              const article = document.createElement('article');
+              const author = document.createElement('strong');
+              const message = document.createElement('p');
+
+              author.textContent = name;
+              message.textContent = comment;
+              article.append(author, message);
+              commentList.appendChild(article);
+            });
+          }
+
+          commentStatus.textContent = '';
+        } catch (error) {
+          commentStatus.textContent = 'Comments are unavailable right now.';
+          console.error(error);
+        }
+      }
+
+      commentForm.addEventListener('submit', async (event) => {
+        event.preventEvent();
 
         const name = document.getElementById('comment-name').value.trim();
         const comment = document.getElementById('comment-message').value.trim();
         if (!name || !comment) return;
 
-        const comments = getComments();
-        comments.unshift({ name, comment });
-        localStorage.setItem(storageKey, JSON.stringify(comments));
+        const submitButton = commentForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        commentStatus.textContent = 'Posting comment...';
 
-        commentForm.reset();
-        renderComments();
+        try {
+          const response = await fetch(commentsApi, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, comment }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Could not post comment (${response.status})`);
+          }
+
+          commentForm.reset();
+          await renderComments();
+        } catch (error) {
+          commentStatus.textContent = 'Could not post your comment. Please try again.';
+          console.error(error);
+        } finally {
+          submitButton.disabled = false;
+        }
       });
 
       renderComments();
