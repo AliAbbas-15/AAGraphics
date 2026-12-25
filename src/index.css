@@ -628,4 +628,66 @@ nav button[class*="login" i]:focus-visible {
         font-size: 12px;
     }
 }
+
+/* Fallback: style any admin/login control, even if it has a custom class */
+nav button,
+nav a[class*="admin" i],
+nav a[class*="login" i],
+nav a[aria-label*="admin" i],
+nav a[aria-label*="login" i],
+nav button[data-action*="admin" i],
+nav button[data-action*="login" i],
+nav > a:last-child,
+nav > button:last-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin-left: 6px;
+    padding: 7px 18px;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background: var(--sun);
+    color: #111;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.18);
+    transition: 0.25s ease;
+}
+
+nav button:hover,
+nav a[class*="admin" i]:hover,
+nav a[class*="login" i]:hover,
+nav a[aria-label*="admin" i]:hover,
+nav a[aria-label*="login" i]:hover,
+nav button[data-action*="admin" i]:hover,
+nav button[data-action*="login" i]:hover,
+nav > a:last-child:hover,
+nav > button:last-child:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    nav button,
+    nav a[class*="admin" i],
+    nav a[class*="login" i],
+    nav a[aria-label*="admin" i],
+    nav a[aria-label*="login" i],
+    nav button[data-action*="admin" i],
+    nav button[data-action*="login" i],
+    nav > a:last-child,
+    nav > button:last-child {
+        min-height: 34px;
+        margin-left: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
     
