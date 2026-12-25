@@ -567,18 +567,18 @@ nav button[class*="login" i] {
     min-height: 38px;
     margin-left: 6px;
     padding: 7px 18px;
-    border: 2px solid var(--sun);
-    border-radius: 999px;
-    background: var(--sun);
-    color: #111;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1b1b1b, #303030);
+    color: var(--sun);
     font: inherit;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.18);
-    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 nav .admin-login:hover,
@@ -591,10 +591,11 @@ nav button[id*="admin" i]:hover,
 nav button[id*="login" i]:hover,
 nav button[class*="admin" i]:hover,
 nav button[class*="login" i]:hover {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
-    transform: translateY(-2px);
+    border-color: var(--sun);
+    background: var(--sun);
+    color: #111;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.2);
 }
 
 nav .admin-login:focus-visible,
@@ -645,18 +646,18 @@ nav > button:last-child {
     min-height: 38px;
     margin-left: 6px;
     padding: 7px 18px;
-    border: 2px solid var(--sun);
-    border-radius: 999px;
-    background: var(--sun);
-    color: #111;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1b1b1b, #303030);
+    color: var(--sun);
     font: inherit;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.18);
-    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 nav button:hover,
@@ -668,10 +669,11 @@ nav button[data-action*="admin" i]:hover,
 nav button[data-action*="login" i]:hover,
 nav > a:last-child:hover,
 nav > button:last-child:hover {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
-    transform: translateY(-2px);
+    border-color: var(--sun);
+    background: var(--sun);
+    color: #111;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.2);
 }
 
 @media (max-width: 600px) {
