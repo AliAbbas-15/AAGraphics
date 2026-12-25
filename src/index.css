@@ -548,4 +548,84 @@ strong {
         width: 100%;
     }
 }
+
+/* Admin / Login Button */
+
+nav .admin-login,
+nav .login-button,
+nav .admin-button,
+nav #admin-login,
+nav a[href*="admin" i],
+nav a[href*="login" i],
+nav button[id*="admin" i],
+nav button[id*="login" i],
+nav button[class*="admin" i],
+nav button[class*="login" i] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin-left: 6px;
+    padding: 7px 18px;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background: var(--sun);
+    color: #111;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.18);
+    transition: 0.25s ease;
+}
+
+nav .admin-login:hover,
+nav .login-button:hover,
+nav .admin-button:hover,
+nav #admin-login:hover,
+nav a[href*="admin" i]:hover,
+nav a[href*="login" i]:hover,
+nav button[id*="admin" i]:hover,
+nav button[id*="login" i]:hover,
+nav button[class*="admin" i]:hover,
+nav button[class*="login" i]:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+nav .admin-login:focus-visible,
+nav .login-button:focus-visible,
+nav .admin-button:focus-visible,
+nav #admin-login:focus-visible,
+nav a[href*="admin" i]:focus-visible,
+nav a[href*="login" i]:focus-visible,
+nav button[id*="admin" i]:focus-visible,
+nav button[id*="login" i]:focus-visible,
+nav button[class*="admin" i]:focus-visible,
+nav button[class*="login" i]:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    nav .admin-login,
+    nav .login-button,
+    nav .admin-button,
+    nav #admin-login,
+    nav a[href*="admin" i],
+    nav a[href*="login" i],
+    nav button[id*="admin" i],
+    nav button[id*="login" i],
+    nav button[class*="admin" i],
+    nav button[class*="login" i] {
+        min-height: 34px;
+        margin-left: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
     
