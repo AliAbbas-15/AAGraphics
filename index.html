@@ -19,6 +19,75 @@
         Open Project Form
       </a>
     </section>
+
+    <section class="comments" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">Comments</h2>
+      <form class="comment-form">
+        <label for="comment-name">Name</label>
+        <input id="comment-name" name="name" type="text" required />
+
+        <label for="comment-message">Comment</label>
+        <textarea id="comment-message" name="comment" rows="5" required></textarea>
+
+        <button type="submit">Post Comment</button>
+      </form>
+      <div id="comment-list" aria-live="polite"></div>
+    </section>
+
+    <script>
+      const commentForm = document.querySelector('.comment-form');
+      const commentList = document.getElementById('comment-list');
+      const storageKey = 'aa-graphics-comments';
+
+      function getComments() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey)) || [];
+        } catch {
+          return [];
+        }
+      }
+
+      function renderComments() {
+        const comments = getComments();
+        commentList.replaceChildren();
+
+        if (comments.length === 0) {
+          const empty = document.createElement('p');
+          empty.textContent = 'No comments yet.';
+          commentList.appendChild(empty);
+          return;
+        }
+
+        comments.forEach(({ name, comment }) => {
+          const article = document.createElement('article');
+          const author = document.createElement('strong');
+          const message = document.createElement('p');
+
+          author.textContent = name;
+          message.textContent = comment;
+          article.append(author, message);
+          commentList.appendChild(article);
+        });
+      }
+
+      commentForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById('comment-name').value.trim();
+        const comment = document.getElementById('comment-message').value.trim();
+        if (!name || !comment) return;
+
+        const comments = getComments();
+        comments.unshift({ name, comment });
+        localStorage.setItem(storageKey, JSON.stringify(comments));
+
+        commentForm.reset();
+        renderComments();
+      });
+
+      renderComments();
+    </script>
+
     <script type="module" src="./src/main.jsx"></script>
   </body>
 </html>
