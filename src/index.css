@@ -565,19 +565,21 @@ nav button[class*="login" i] {
     align-items: center;
     justify-content: center;
     min-height: 38px;
-    margin-left: 6px;
-    padding: 7px 18px;
-    border: 1px solid rgba(255, 215, 0, 0.6);
-    border-radius: 8px;
-    background: linear-gradient(135deg, #1b1b1b, #303030);
-    color: var(--sun);
+    margin-left: 8px;
+    padding: 8px 20px;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background: var(--blue);
+    color: #080808;
     font: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     line-height: 1;
+    letter-spacing: 0.3px;
     text-decoration: none;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 0 0 2px #080808, 0 5px 14px rgba(255, 215, 0, 0.18);
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -591,11 +593,11 @@ nav button[id*="admin" i]:hover,
 nav button[id*="login" i]:hover,
 nav button[class*="admin" i]:hover,
 nav button[class*="login" i]:hover {
-    border-color: var(--sun);
+    border-color: #ffffff;
     background: var(--sun);
-    color: #111;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.2);
+    color: #080808;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px #080808, 0 8px 18px rgba(255, 215, 0, 0.28);
 }
 
 nav .admin-login:focus-visible,
@@ -608,8 +610,8 @@ nav button[id*="admin" i]:focus-visible,
 nav button[id*="login" i]:focus-visible,
 nav button[class*="admin" i]:focus-visible,
 nav button[class*="login" i]:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
 }
 
 @media (max-width: 600px) {
@@ -644,19 +646,21 @@ nav > button:last-child {
     align-items: center;
     justify-content: center;
     min-height: 38px;
-    margin-left: 6px;
-    padding: 7px 18px;
-    border: 1px solid rgba(255, 215, 0, 0.6);
-    border-radius: 8px;
-    background: linear-gradient(135deg, #1b1b1b, #303030);
-    color: var(--sun);
+    margin-left: 8px;
+    padding: 8px 20px;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background: var(--blue);
+    color: #080808;
     font: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     line-height: 1;
+    letter-spacing: 0.3px;
     text-decoration: none;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 0 0 2px #080808, 0 5px 14px rgba(255, 215, 0, 0.18);
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -669,11 +673,11 @@ nav button[data-action*="admin" i]:hover,
 nav button[data-action*="login" i]:hover,
 nav > a:last-child:hover,
 nav > button:last-child:hover {
-    border-color: var(--sun);
+    border-color: #ffffff;
     background: var(--sun);
-    color: #111;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.2);
+    color: #080808;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px #080808, 0 8px 18px rgba(255, 215, 0, 0.28);
 }
 
 @media (max-width: 600px) {
