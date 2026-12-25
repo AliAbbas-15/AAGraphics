@@ -549,13 +549,49 @@ strong {
     }
 }
 
-/* Keep comment form, comments list, and submitted comments visible */
-#comments,
-.comments,
-.comment-section {
+/* Keep the full page visible instead of hiding all content except comments */
+html,
+body,
+#root,
+main,
+.app,
+.page,
+section,
+.section,
+.hero,
+.text,
+.benefits,
+.grid,
+.pager,
+#contact,
+.contact-form,
+nav {
     display: block;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+nav {
+    display: flex !important;
+}
+
+.section,
+.hero,
+.text,
+.benefits,
+.grid,
+.pager,
+#contact,
+.contact-form {
     width: 100%;
-    max-width: 820px;
+}
+
+.grid {
+    display: grid !important;
+}
+
+.pager {
+    display: flex !important;
 }
 
 .comment-form,
@@ -568,8 +604,16 @@ strong {
 .comments article,
 .comment-section article {
     display: grid;
-    visibility: visible;
-    opacity: 1;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#comments,
+.comments,
+.comment-section {
+    display: block;
+    width: 100%;
+    max-width: 820px;
 }
 
 .comment-form,
@@ -590,4 +634,3 @@ strong {
     grid-template-columns: 1fr;
     width: 100%;
 }
-    
