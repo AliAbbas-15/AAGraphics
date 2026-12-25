@@ -31,6 +31,7 @@
 
         <button type="submit">Post Comment</button>
       </form>
+      <button id="admin-toggle" type="button">Admin login</button>
       <div id="comment-list" aria-live="polite"></div>
     </section>
 
@@ -40,6 +41,24 @@
       const databaseUrl = 'https://aagraphics-6e8c0-default-rtdb.asia-southeast1.firebasedatabase.app';
       const commentsUrl = `${databaseUrl}/comments.json`;
       const dataurl = `${databaseUrl}/data.json`;
+      // Change this value. Client-side checks are not secure by themselves;
+      // configure Firebase Database Rules to restrict deletes to authenticated admins.
+      const adminPassword = 'change-this-admin-password';
+      let isAdmin = false;
+      const adminToggle = document.getElementById('admin-toggle');
+
+      adminToggle.addEventListener('click', () => {
+        if (isAdmin) {
+          isAdmin = false;
+          adminToggle.textContent = 'Admin login';
+        } else if (window.prompt('Enter admin password:') === adminPassword) {
+          isAdmin = true;
+          adminToggle.textContent = 'Admin logout';
+        } else {
+          window.alert('Incorrect admin password.');
+        }
+        renderComments();
+      });
 
       async function getComments() {
         try {
@@ -80,16 +99,18 @@
           const article = document.createElement('article');
           const author = document.createElement('strong');
           const message = document.createElement('p');
-          const deleteButton = document.createElement('button');
 
           author.textContent = name;
           message.textContent = comment;
-          deleteButton.type = 'button';
-          deleteButton.textContent = 'Delete';
-          deleteButton.setAttribute('aria-label', `Delete comment by ${name}`);
-          deleteButton.addEventListener('click', () => deleteComment(id));
-
-          article.append(author, message, deleteButton);
+          article.append(author, message);
+          if (isAdmin) {
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.textContent = 'Delete';
+            deleteButton.setAttribute('aria-label', `Delete comment by ${name}`);
+            deleteButton.addEventListener('click', () => deleteComment(id));
+            article.appendChild(deleteButton);
+          }
           commentList.appendChild(article);
         });
       }
