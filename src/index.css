@@ -434,11 +434,13 @@ strong {
 .comments form,
 .comment-section form {
     display: grid;
-    gap: 14px;
-    margin-bottom: 28px;
-    padding: 20px;
+    gap: 12px;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto 24px;
+    padding: 16px;
     border: 1px solid #55451c;
-    border-radius: 16px;
+    border-radius: 12px;
     background: #080808;
 }
 
@@ -460,7 +462,7 @@ strong {
 .comment-form textarea,
 .comments form textarea,
 .comment-section form textarea {
-    min-height: 120px;
+    min-height: 96px;
     resize: vertical;
 }
 
