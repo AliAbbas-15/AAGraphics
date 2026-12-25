@@ -38,19 +38,35 @@
     <script>
       const commentForm = document.querySelector('.comment-form');
       const commentList = document.getElementById('comment-list');
-      const storageKey = 'aa-graphics-comments';
+      const databaseUrl = 'https://aagraphics-6e8c0-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const commentsUrl = `${databaseUrl}/comments.json`;
+      const dataurl = `${databaseUrl}/data.json`;
 
-      function getComments() {
+      async function getComments() {
         try {
-          return JSON.parse(localStorage.getItem(storageKey)) || [];
-        } catch {
-          return [];
+          const response = await fetch(commentsUrl);
+          if (!response.ok) throw new Error('Could not load comments');
+
+          const data = await response.json();
+          if (!data) return [];
+
+          return Object.values(data).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        } catch (error) {
+          console.error(error);
+          return null;
         }
       }
 
-      function renderComments() {
-        const comments = getComments();
+      async function renderComments() {
+        const comments = await getComments();
         commentList.replaceChildren();
+
+        if (comments === null) {
+          const errorMessage = document.createElement('p');
+          errorMessage.textContent = 'Comments could not be loaded.';
+          commentList.appendChild(errorMessage);
+          return;
+        }
 
         if (comments.length === 0) {
           const empty = document.createElement('p');
@@ -71,19 +87,28 @@
         });
       }
 
-      commentForm.addEventListener('submit', (event) => {
+      commentForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         const name = document.getElementById('comment-name').value.trim();
         const comment = document.getElementById('comment-message').value.trim();
         if (!name || !comment) return;
 
-        const comments = getComments();
-        comments.unshift({ name, comment });
-        localStorage.setItem(storageKey, JSON.stringify(comments));
+        try {
+          const response = await fetch(commentsUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, comment, createdAt: Date.now() })
+          });
 
-        commentForm.reset();
-        renderComments();
+          if (!response.ok) throw new Error('Could not save comment');
+
+          commentForm.reset();
+          await renderComments();
+        } catch (error) {
+          console.error(error);
+          alert('Comment could not be posted. Please check Firebase database rules.');
+        }
       });
 
       renderComments();
