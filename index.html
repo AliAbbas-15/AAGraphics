@@ -31,8 +31,8 @@
 
         <button type="submit">Post Comment</button>
       </form>
-      <button id="admin-toggle" type="button">Admin login</button>
       <div id="comment-list" aria-live="polite"></div>
+      <button id="admin-toggle" type="button">Admin login</button>
     </section>
 
     <script>
@@ -116,8 +116,6 @@
       }
 
       async function deleteComment(id) {
-        if (!window.confirm('Delete this comment?')) return;
-
         try {
           const response = await fetch(`${databaseUrl}/comments/${encodeURIComponent(id)}.json`, {
             method: 'DELETE'
