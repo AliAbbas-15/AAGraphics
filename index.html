@@ -6,6 +6,9 @@
     <base href="./" />
     <link rel="stylesheet" href="./src/index.css" />
     <title>AA Graphics</title>
+    <link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0d6efd" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
     </head>
   <body>
     <div id="root"></div>
@@ -182,5 +185,12 @@
     </script>
 
     <script type="module" src="./src/main.jsx"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+</script>
   </body>
 </html>
