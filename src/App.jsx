@@ -35,7 +35,14 @@ export default function App() {
 
       <section id="about" className="section text">
         <h2>About AA Graphics</h2>
-        <img id="about-img" src={content.aboutImagemain || content.aboutImage || content.aboutImage || ""} alt="About AA Graphics" />
+        <img
+          src={import.meta.env.BASE_URL + "img/about.webp"}
+          alt="About AA Graphics"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = content.aboutImage;
+          }}
+        />
         <p>{content.aboutText}</p>
       </section>
 
