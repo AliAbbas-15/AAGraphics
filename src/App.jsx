@@ -36,7 +36,7 @@ export default function App() {
       <section id="about" className="section text">
         <h2>About AA Graphics</h2>
         <img
-          src={import.meta.env.BASE_URL + "img/about.webp"}
+          src= {import.meta.env.BASE_URL + "img/about.webp"}
           alt="About AA Graphics"
           onError={(e) => {
             e.currentTarget.onerror = null;
